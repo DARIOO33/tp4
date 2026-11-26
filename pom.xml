@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- TP4 : architecture micro-services du TP3 enrichie de
+     OrderService (REST + Feign), BffService (GraphQL) et 2 front-ends Thymeleaf.
+     Pom parent : regroupe uniquement les modules pour que l'IDE les charge ensemble.
+     Chaque service garde son propre pom.xml. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<groupId>com.tpmicro</groupId>
+	<artifactId>microservices-tp4</artifactId>
+	<version>1.0</version>
+	<packaging>pom</packaging>
+
+	<modules>
+		<module>ConfigService</module>
+		<module>DiscoveryService</module>
+		<module>ProductService</module>
+		<module>OrderService</module>
+		<module>BffService</module>
+		<module>ProductFrontend</module>
+		<module>OrderFrontend</module>
+		<module>ProxyService</module>
+	</modules>
+</project>

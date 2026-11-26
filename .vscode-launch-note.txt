@@ -1,0 +1,9 @@
+Ordre de demarrage obligatoire (les ports viennent du ConfigService) :
+1. ConfigService    8888
+2. DiscoveryService 8761
+3. ProductService   8080  (+ --server.port=8081 / 8082 pour le load balancing)
+4. OrderService     8083
+5. BffService       8084
+6. ProductFrontend  8085
+7. OrderFrontend    8086
+8. ProxyService     9999  (gateway, point d'entree unique)

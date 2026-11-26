@@ -1,0 +1,82 @@
+# ==========================================
+# TP4 - Schema GraphQL du BFF
+# Fait le pont entre le micro-service Commandes et le micro-service Produits.
+# ==========================================
+
+# ---------- TYPES METIERS ----------
+
+# Represente une commande client (source : order-service)
+type Order {
+  id: ID!
+  customerId: ID!
+  orderDate: String!
+  status: String!
+  totalAmount: Float!
+  # Liste des articles contenus dans la commande
+  items: [OrderItem!]!
+}
+
+# Represente une ligne d'article dans une commande
+type OrderItem {
+  id: ID!
+  productId: ID!      # ID brut stocke dans le micro-service Commandes
+  quantity: Int!
+  unitPrice: Float!
+  # Champ enrichi : le BFF va chercher le detail complet du produit aupres du
+  # micro-service Produits grace au DataLoader (anti N+1)
+  product: Product
+}
+
+# Represente un produit (source : product-service)
+type Product {
+  id: ID!
+  name: String!
+  description: String
+  price: Float!
+  stock: Int!
+}
+
+# ---------- INPUTS ----------
+
+input ProductInput {
+  name: String!
+  description: String
+  price: Float!
+  stock: Int!
+}
+
+input OrderItemInput {
+  productId: ID!
+  quantity: Int!
+}
+
+input OrderInput {
+  customerId: ID!
+  items: [OrderItemInput!]!
+}
+
+# ---------- QUERIES ----------
+
+type Query {
+  # Recuperer la liste de tous les produits
+  products: [Product!]!
+  # Recuperer un produit specifique par son ID
+  productById(id: ID!): Product
+  # Recuperer la liste de toutes les commandes
+  orders: [Order!]!
+  # Recuperer une commande specifique par son ID
+  orderById(id: ID!): Order
+  # Recuperer toutes les commandes d'un client donne
+  ordersByCustomer(customerId: ID!): [Order!]!
+}
+
+# ---------- MUTATIONS ----------
+
+type Mutation {
+  # Ajouter un nouveau produit
+  createProduct(input: ProductInput!): Product!
+  # Passer une nouvelle commande
+  createOrder(input: OrderInput!): Order!
+  # Mettre a jour le statut d'une commande existante
+  updateOrderStatus(id: ID!, status: String!): Order!
+}
